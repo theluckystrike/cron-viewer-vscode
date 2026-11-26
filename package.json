@@ -1,0 +1,323 @@
+{
+  "name": "zovo-cron-viewer",
+  "displayName": "Cron & Schedule Viewer",
+  "description": "Open crontab, K8s CronJob and GitHub Actions schedules in VS Code: plain-English decoder, next 25 UTC runs and 24h collision checks, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/cron-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/cron-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/cron-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "cron",
+    "crontab",
+    "schedule",
+    "cronjob",
+    "kubernetes",
+    "github-actions",
+    "devops",
+    "automation"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-cron.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-cron.viewer",
+        "displayName": "Cron & Schedule Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.cron"
+          },
+          {
+            "filenamePattern": "*.crontab"
+          },
+          {
+            "filenamePattern": "crontab"
+          },
+          {
+            "filenamePattern": "*.cronjob.yaml"
+          },
+          {
+            "filenamePattern": "*.cronjob.yml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoCron.openWith",
+        "title": "Open in Cron & Schedule Viewer",
+        "category": "Cron & Schedule Viewer",
+        "icon": "$(clock)"
+      },
+      {
+        "command": "zovoCron.openSample",
+        "title": "Open the Sample Crontab",
+        "category": "Cron & Schedule Viewer"
+      },
+      {
+        "command": "zovoCron.openWalkthrough",
+        "title": "Get Started",
+        "category": "Cron & Schedule Viewer"
+      },
+      {
+        "command": "zovoCron.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Cron & Schedule Viewer"
+      },
+      {
+        "command": "zovoCron.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Cron & Schedule Viewer"
+      },
+      {
+        "command": "zovoCron.auditSchedules",
+        "title": "Audit cron collisions and burst load (Pro, 1 free try)",
+        "category": "Cron & Schedule Viewer"
+      },
+      {
+        "command": "zovoCron.diffCrontabs",
+        "title": "Compare two crontab or schedule files (Pro, 1 free try)",
+        "category": "Cron & Schedule Viewer"
+      },
+      {
+        "command": "zovoCron.exportCalendar",
+        "title": "Export run schedule to CSV, iCal and Markdown (Pro, 1 free try)",
+        "category": "Cron & Schedule Viewer"
+      },
+      {
+        "command": "zovoCron.zovoPro.auditSchedules",
+        "title": "Zovo Pro: Audit cron collisions and burst load"
+      },
+      {
+        "command": "zovoCron.zovoPro.diffCrontabs",
+        "title": "Zovo Pro: Compare two crontab or schedule files"
+      },
+      {
+        "command": "zovoCron.zovoPro.exportCalendar",
+        "title": "Zovo Pro: Export run schedule to CSV, iCal and Markdown"
+      },
+      {
+        "command": "zovoCron.zovoTitle.auditSchedules",
+        "title": "Zovo Pro: Audit cron collisions and burst load"
+      },
+      {
+        "command": "zovoCron.zovoTitle.diffCrontabs",
+        "title": "Zovo Pro: Compare two crontab or schedule files"
+      },
+      {
+        "command": "zovoCron.zovoTitle.exportCalendar",
+        "title": "Zovo Pro: Export run schedule to CSV, iCal and Markdown"
+      },
+      {
+        "command": "zovoCron.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCron.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCron.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCron.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCron.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCron.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCron.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoCron.zovoTitle.auditSchedules",
+          "when": "activeCustomEditorId == 'zovo-cron.viewer' && config.zovoCron.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoCron.zovoTitle.diffCrontabs",
+          "when": "activeCustomEditorId == 'zovo-cron.viewer' && config.zovoCron.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoCron.zovoTitle.exportCalendar",
+          "when": "activeCustomEditorId == 'zovo-cron.viewer' && config.zovoCron.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoCron.openWith",
+          "when": "resourceFilename =~ /(^crontab$|\\.(cron|crontab|ya?ml)$)/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoCron.zovoPro.auditSchedules",
+          "when": "resourceFilename =~ /(^crontab$|\\.(cron|crontab|ya?ml)$)/i && !explorerResourceIsFolder && config.zovoCron.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoCron.zovoPro.diffCrontabs",
+          "when": "resourceFilename =~ /(^crontab$|\\.(cron|crontab|ya?ml)$)/i && !explorerResourceIsFolder && config.zovoCron.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoCron.zovoPro.exportCalendar",
+          "when": "resourceFilename =~ /(^crontab$|\\.(cron|crontab|ya?ml)$)/i && !explorerResourceIsFolder && config.zovoCron.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoCron.auditSchedules",
+          "when": "config.zovoCron.showProTools"
+        },
+        {
+          "command": "zovoCron.diffCrontabs",
+          "when": "config.zovoCron.showProTools"
+        },
+        {
+          "command": "zovoCron.exportCalendar",
+          "when": "config.zovoCron.showProTools"
+        },
+        {
+          "command": "zovoCron.zovoPro.auditSchedules",
+          "when": "false"
+        },
+        {
+          "command": "zovoCron.zovoPro.diffCrontabs",
+          "when": "false"
+        },
+        {
+          "command": "zovoCron.zovoPro.exportCalendar",
+          "when": "false"
+        },
+        {
+          "command": "zovoCron.zovoTitle.auditSchedules",
+          "when": "false"
+        },
+        {
+          "command": "zovoCron.zovoTitle.diffCrontabs",
+          "when": "false"
+        },
+        {
+          "command": "zovoCron.zovoTitle.exportCalendar",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Cron & Schedule Viewer",
+      "properties": {
+        "zovoCron.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in the Cron & Schedule Viewer."
+        },
+        "zovoCron.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Cron jobs shown on one page of the schedule table."
+        },
+        "zovoCron.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (schedule audit, crontab diff and calendar export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoCron.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 schedule files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoCron.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.cronview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoCron.start",
+        "title": "Get started with the Cron & Schedule Viewer",
+        "description": "Inspect crontab, Kubernetes CronJob and GitHub Actions schedules in VS Code: plain-English decoder, next 25 UTC runs and 24h collision table, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a crontab or schedule file",
+            "description": "Click any *.cron, *.crontab, crontab or *.cronjob.yaml file in the Explorer, or run Open in Cron & Schedule Viewer on any open GitHub Actions or Kubernetes YAML file.\n[Open the sample crontab](command:zovoCron.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A production crontab open in the viewer showing decoded schedules, next 25 UTC run times, 24-hour collision checks and burst warnings."
+            },
+            "completionEvents": [
+              "onCommand:zovoCron.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

@@ -1,0 +1,28 @@
+# Production application crontab
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=ops@example.com
+
+# Healthcheck heartbeat (every minute burst warning)
+* * * * * /usr/local/bin/healthcheck.sh --timeout 5
+
+# Metrics rollup every 15 minutes
+*/15 * * * * /usr/local/bin/rollup-metrics.sh
+
+# Hourly cache purge
+@hourly /usr/local/bin/purge-stale-cache.sh
+
+# Midnight database backup (collides at 00:00 UTC)
+0 0 * * * /usr/local/bin/pg-backup.sh --compress
+
+# Midnight billing reconciliation (collides at 00:00 UTC)
+0 0 * * * /usr/local/bin/reconcile-invoices.sh
+
+# Weekday morning digest at 09:00 UTC
+0 9 * * 1-5 /usr/local/bin/send-ops-digest.sh
+
+# Sunday weekly vacuum at 03:30 UTC
+30 3 * * SUN /usr/local/bin/db-vacuum.sh
+
+# Startup warm-up
+@reboot /usr/local/bin/warm-caches.sh
